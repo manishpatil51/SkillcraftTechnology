@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Navigation Menu</title>
+
+<style>
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 200vh; /* enables scrolling */
+    background: #f4f6f9;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+/* Navbar on scroll */
+nav.scrolled {
+    background: #0f172a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    padding: 10px 50px;
+}
+
+/* Logo */
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Menu */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    padding: 8px 16px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+nav ul li a:hover {
+    background: white;
+    color: #0f172a;
+}
+
+/* Active menu item */
+nav ul li a.active {
+    background: white;
+    color: #0f172a;
+}
+
+/* Content */
+.content {
+    margin-top: 120px;
+    padding: 40px;
+    text-align: center;
+}
+
+.content h1 {
+    margin-bottom: 20px;
+    color: #1e3c72;
+}
+
+.content p {
+    font-size: 18px;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="logo">SkillCraft Technology</div>
+    <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="content">
+    <h1>Interactive Navigation Menu</h1>
+    <p>
+        Scroll the page to see the navbar change color and shrink.
+        Hover over menu items for interactive effects.
+    </p>
+</div>
+
+<script>
+const navbar = document.getElementById("navbar");
+
+/* Scroll effect */
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+});
+
+/* Active link on click */
+const links = document.querySelectorAll("nav ul li a");
+
+links.forEach(link => {
+    link.addEventListener("click", () => {
+        links.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+    });
+});
+</script>
+
+</body>
+</html>
